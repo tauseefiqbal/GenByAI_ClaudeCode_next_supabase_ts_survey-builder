@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  --font-heading: var(--font-display);
+  --color-highlight: var(--highlight);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+  --highlight: #ffd54a;
+  --background: #ffffff;
+  --foreground: #14203a;
+  --card: #ffffff;
+  --card-foreground: #14203a;
+  --popover: #ffffff;
+  --popover-foreground: #14203a;
+  --primary: #2743d9;
+  --primary-foreground: #ffffff;
+  --secondary: #eceffb;
+  --secondary-foreground: #1c2f8f;
+  --muted: #f3f5fa;
+  --muted-foreground: #566079;
+  --accent: #eceffb;
+  --accent-foreground: #14203a;
+  --destructive: #c22f2f;
+  --border: #dfe3ee;
+  --input: #c3cadb;
+  --ring: #6b80ef;
+  --chart-1: #2743d9;
+  --chart-2: #e0a100;
+  --chart-3: #12866f;
+  --chart-4: #c2467f;
+  --chart-5: #566079;
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+    scroll-padding-top: 5rem;
+  }
+  h1, h2, h3 {
+    @apply font-heading text-balance;
+  }
+}
+
+/* A highlighter stroke, as if marked by hand on paper. */
+@utility marker {
+  background-image: linear-gradient(var(--highlight), var(--highlight));
+  background-repeat: no-repeat;
+  background-position: 0 82%;
+  background-size: 100% 0.36em;
+  box-decoration-break: clone;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marker-draw { animation: marker-draw 700ms 250ms ease-out backwards; }
+  @keyframes marker-draw { from { background-size: 0% 0.36em; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,28 @@
+# Local development with `npx supabase start` (needs Docker).
+# Hosted projects: apply the same auth settings in the dashboard. See docs/DEPLOYMENT.md.
+project_id = "survey-builder"
+
+[api]
+schemas = ["public"]
+max_rows = 1000
+
+[db]
+major_version = 17
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/auth/confirm"]
+minimum_password_length = 8
+password_requirements = "letters_digits"
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+
+[auth.email.template.confirmation]
+subject = "Confirm your Survey Builder account"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "Reset your Survey Builder password"
+content_path = "./supabase/templates/recovery.html"
